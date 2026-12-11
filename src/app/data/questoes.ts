@@ -89,7 +89,7 @@ export const QUESTOES: Questao[] = [
     'Em um banco de dados relacional, os comandos SELECT e UPDATE fazem parte da DML (data manipulation language).',
     'SELECT e UPDATE fazem parte da DML',
     'Na doutrina o SELECT costuma ser DQL, mas a banca passou a aceitá-lo dentro da DML. Regra prática: se o item separa a DQL, siga a separação; se fala só em DML e inclui o SELECT, não marque errado só por isso.',
-    'Ponto polêmico: itens de 2024 e 2025 tratavam SELECT fora da DML. Os mais recentes (2026) aceitam dentro.'),
+    'Ponto polêmico: itens de 2024 e 2025 tratavam SELECT fora da DML. Os mais recentes (2026) aceitam dentro. Se um gabarito marcar como errado o SELECT na DML, esses itens recentes servem de base para recurso.'),
   q('q17', 'sql', TCERN + 'Analista Administrativo (TI) · 2026', true,
     'A execução de comandos DML, como UPDATE e DELETE, sem cláusula WHERE pode resultar em operações em massa que afetam toda a tabela, podendo comprometer a integridade lógica dos dados.',
     'sem cláusula WHERE',

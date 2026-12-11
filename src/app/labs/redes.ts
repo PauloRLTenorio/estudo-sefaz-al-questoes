@@ -1,10 +1,13 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { num, pct, sorteador } from '../core/util';
 
-type Ativ = 'degrau' | 'relu' | 'sigmoide';
+type Ativ = 'degrau' | 'sinal' | 'sigmoide' | 'tanh' | 'relu' | 'softplus';
 function ativar(f: Ativ, x: number, limiar = 0.6) {
   if (f === 'degrau') return x >= limiar ? 1 : 0;
   if (f === 'relu') return Math.max(0, x);
+  if (f === 'sinal') return Math.sign(x);
+  if (f === 'tanh') return Math.tanh(x);
+  if (f === 'softplus') return Math.log(1 + Math.exp(x));
   return 1 / (1 + Math.exp(-x));
 }
 
@@ -86,19 +89,21 @@ export class LabNeuronio {
   selector: 'lab-ativacao',
   template: `
     <div class="controles">
-      <button [attr.aria-pressed]="fn() === 'degrau'" (click)="fn.set('degrau')">Degrau</button>
-      <button [attr.aria-pressed]="fn() === 'relu'" (click)="fn.set('relu')">ReLU</button>
-      <button [attr.aria-pressed]="fn() === 'sigmoide'" (click)="fn.set('sigmoide')">Sigmoide</button>
+      @for (o of opcoes; track o.id) {
+        <button [attr.aria-pressed]="fn() === o.id" (click)="fn.set(o.id)">{{ o.nome }}</button>
+      }
     </div>
     <label class="faixa">Entrada do neurônio (soma ponderada) <output>{{ f(x()) }}</output>
       <input type="range" min="-4" max="4" step="0.1" [value]="x()" (input)="x.set(+$any($event.target).value)" />
     </label>
     <div class="palco">
-      <svg viewBox="0 0 360 200" role="img" aria-label="Gráfico da função de ativação">
+      <svg viewBox="0 0 360 208" role="img" aria-label="Gráfico da função de ativação">
         <line x1="10" x2="350" y1="160" y2="160" stroke="var(--linha)" stroke-width="2" />
         <line x1="180" x2="180" y1="8" y2="192" stroke="var(--linha)" stroke-width="2" />
-        <text x="186" y="128" font-size="11" fill="var(--suave)">1</text>
+        <text x="170" y="121" text-anchor="end" font-size="11" fill="var(--suave)">1</text>
         <line x1="176" x2="184" y1="125" y2="125" stroke="var(--suave)" />
+        <text x="193" y="199" font-size="11" fill="var(--suave)">−1</text>
+        <line x1="176" x2="184" y1="195" y2="195" stroke="var(--suave)" />
         <path [attr.d]="curva()" fill="none" stroke="var(--acc)" stroke-width="3.5" />
         <circle [attr.cx]="px(x())" [attr.cy]="py(y())" r="8" style="fill: var(--g1)" />
         <text x="348" y="176" text-anchor="end" font-size="11" fill="var(--suave)">entrada</text>
@@ -112,6 +117,14 @@ export class LabNeuronio {
   `,
 })
 export class LabAtivacao {
+  readonly opcoes: { id: Ativ; nome: string }[] = [
+    { id: 'degrau', nome: 'Degrau' },
+    { id: 'sinal', nome: 'Sinal' },
+    { id: 'sigmoide', nome: 'Sigmoide' },
+    { id: 'tanh', nome: 'TanH' },
+    { id: 'relu', nome: 'ReLU' },
+    { id: 'softplus', nome: 'Softplus' },
+  ];
   readonly fn = signal<Ativ>('degrau');
   readonly x = signal(0);
   readonly y = computed(() => ativar(this.fn(), this.x()));
@@ -127,6 +140,9 @@ export class LabAtivacao {
       degrau: 'Tudo ou nada: abaixo do limiar (0,6) a saída é 0; a partir dele é 1, não importa quanto.',
       relu: 'máx(0, x): negativo vira 0 (neurônio desligado); positivo passa exatamente como é.',
       sigmoide: 'Curva em S: qualquer entrada vira um número entre 0 e 1.',
+      sinal: 'Só o sinal importa: negativo vira −1, positivo vira 1 e o zero fica 0.',
+      tanh: 'Também em S, mas entre −1 e 1, passando pelo zero.',
+      softplus: 'Uma ReLU suavizada: nunca chega a zero e não tem quina.',
     })[this.fn()],
   );
   px(x: number) {

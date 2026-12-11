@@ -15,7 +15,8 @@ export const AULAS_ANALISE: Aula[] = [
         tipo: 'texto',
         titulo: 'O caminho dos dados',
         html: `<ul class="fluxo"><li><b>Origens</b><br>transacional, ERP, CRM, arquivos</li><li><b>Pipeline</b><br>ETL ou ELT</li><li><b>Repositório</b><br>warehouse, lake, lakehouse, mesh</li><li><b>Análise</b><br>Power BI, scripts, IA</li></ul>
-<p><b>Business intelligence</b> é usar esse substrato de dados para decidir melhor: a organização passa a ser <i>data centric</i>, e os dados motivam as decisões.</p>`,
+<p><b>Business intelligence</b> é usar esse substrato de dados para decidir melhor: a organização passa a ser <i>data centric</i>, e os dados motivam as decisões.</p>
+<div class="caixa reforco"><b>Como a banca cobra BI</b><br>Há poucos itens recentes e a maioria é tranquila. O risco está na redação dúbia.</div>`,
       },
       { tipo: 'questao', id: 'q20' },
       { tipo: 'questao', id: 'q21' },
@@ -34,7 +35,13 @@ export const AULAS_ANALISE: Aula[] = [
       {
         tipo: 'texto',
         titulo: 'Os quatro pilares do data mesh',
-        html: `<ul class="fluxo"><li><b>Domínio</b><br>quem entende do dado responde por ele</li><li><b>Dado como produto</b><br>com dono e qualidade</li><li><b>Autoatendimento</b><br>plataforma self-service</li><li><b>Governança federada</b><br>liga os domínios</li></ul>`,
+        html: `<ul class="fluxo"><li><b>Domínio</b><br>quem entende do dado responde por ele</li><li><b>Dado como produto</b><br>com dono e qualidade</li><li><b>Autoatendimento</b><br>plataforma self-service</li><li><b>Governança federada</b><br>liga os domínios</li></ul>
+<p>Cada pilar visto por três ângulos: o desenho por domínio, as pessoas e a tecnologia.</p>
+<div class="rola"><table>
+<tr><th colspan="2">Domínio</th></tr><tr><td>Desenho</td><td>contexto delimitado de cada área</td></tr><tr><td>Pessoas</td><td>times de domínio</td></tr><tr><td>Tecnologia</td><td>dados analíticos e operacionais</td></tr>
+<tr><th colspan="2">Dado como produto</th></tr><tr><td>Desenho</td><td>pensar como produto</td></tr><tr><td>Pessoas</td><td>um produto de dados por time de domínio</td></tr><tr><td>Tecnologia</td><td>interfaces que permitem interoperar</td></tr>
+<tr><th colspan="2">Autoatendimento</th></tr><tr><td>Desenho</td><td>plataforma que serve a qualquer domínio</td></tr><tr><td>Pessoas</td><td>time da plataforma de dados</td></tr><tr><td>Tecnologia</td><td>plataforma self-service</td></tr>
+<tr><th colspan="2">Governança federada</th></tr><tr><td>Desenho</td><td>mapa de como os contextos se relacionam</td></tr><tr><td>Pessoas</td><td>guildas (grupos que cruzam os times)</td></tr><tr><td>Tecnologia</td><td>governança e automação</td></tr></table></div>`,
       },
       {
         tipo: 'texto',
@@ -72,7 +79,7 @@ export const AULAS_ANALISE: Aula[] = [
       {
         tipo: 'texto',
         titulo: 'ETL x ELT e o esquema',
-        html: `<div class="grade"><div><b>ETL</b>Extrai, <b>transforma</b> no meio (staging, ODS) e carrega. Mais latência e custo de pipeline, menos armazenamento. Lotes. Típico de warehouse.</div><div><b>ELT</b>Extrai, carrega e <b>transforma no destino</b>. Rápido e escalável. Facilita streaming. Típico de lake.</div></div>
+        html: `<div class="grade"><div><b>ETL</b>Extrai, <b>transforma</b> no meio (staging, ODS) e carrega. Mais latência e custo de pipeline, menos armazenamento. Lotes ou minilotes. Típico de warehouse.</div><div><b>ELT</b>Extrai, carrega e <b>transforma no destino</b>. Rápido e escalável. Facilita streaming. Típico de lake.</div></div>
 <p><b>Schema on write</b>: o dado tem de obedecer ao esquema para ser gravado (warehouse). <b>Schema on read</b>: grava como veio e interpreta na leitura (lake); também se fala em <i>schemaless</i>.</p>`,
       },
       { tipo: 'lab', lab: 'pipeline' },
@@ -133,14 +140,21 @@ export const AULAS_ANALISE: Aula[] = [
         tipo: 'texto',
         titulo: 'Colocar na mesma escala',
         html: `<div class="rola"><table><tr><th>Técnica</th><th>Como</th><th>Com outliers</th></tr>
-<tr><td><b>Min-max</b></td><td>menor vira 0, maior vira 1</td><td>muito sensível</td></tr>
-<tr><td><b>Z-score</b> (padronização)</td><td>média 0 e desvio padrão 1; não precisa de limites</td><td>lida melhor</td></tr>
+<tr><td><b>Min-max</b></td><td>menor vira 0 (às vezes −1), maior vira 1</td><td>muito sensível</td></tr>
+<tr><td><b>Z-score</b> (padronização)</td><td>média 0 e desvio padrão 1, a normal padrão da estatística; não precisa de limites</td><td>lida melhor</td></tr>
 <tr><td><b>Robusta</b></td><td>usa mediana e quartis</td><td>a melhor</td></tr>
 <tr><td><b>Decil, quartil, percentil</b></td><td>posição na distribuição</td><td>quanto mais divisões, melhor</td></tr></table></div>
 <p>Para o computador, 20 kg de variação é “20” e 0,2 m de altura é “0,2”. Sem escala comum, ele não compara direito.</p>`,
       },
       { tipo: 'lab', lab: 'escala' },
       { tipo: 'questao', id: 'q32' },
+      {
+        tipo: 'texto',
+        titulo: 'Discretizar: as formas',
+        html: `<p>Variável <b>contínua</b> pode assumir qualquer ponto; a <b>discreta</b>, só pontos específicos. Discretizar é passar da primeira para a segunda.</p>
+<div class="grade"><div><b>Largura fixa</b>Faixas do mesmo tamanho: 0 a 9, 10 a 19, 20 a 29.</div><div><b>Frequência fixa</b>Cada faixa recebe a mesma quantidade de dados.</div></div>
+<p>A faixa pode virar uma <b>classe</b> (A, B, C) ou um <b>valor representativo</b> (0,5; 1,5; 2,5). Daí o nome <i>binning</i>: pôr os dados em caixas. No fundo, é um agrupamento.</p>`,
+      },
       { tipo: 'lab', lab: 'discretizacao' },
       { tipo: 'questao', id: 'q33' },
       {
@@ -162,7 +176,9 @@ export const AULAS_ANALISE: Aula[] = [
         tipo: 'texto',
         titulo: 'CRISP-DM: as seis fases',
         html: `<ul class="fluxo"><li>1. Entender o <b>negócio</b></li><li>2. Entender os <b>dados</b></li><li>3. <b>Preparar</b> os dados</li><li>4. <b>Modelar</b></li><li>5. <b>Avaliar</b></li><li>6. <b>Implantar</b></li></ul>
-<p>É <b>iterativo</b>: reprovou na avaliação, volta para a etapa que falhou e repete o ciclo.</p>`,
+<p>É <b>iterativo</b>: reprovou na avaliação, volta para a etapa que falhou e repete o ciclo.</p>
+<div class="rola"><table><tr><th>Fase</th><th>O que se faz</th></tr><tr><td>Negócio</td><td>entender o que se quer resolver</td></tr><tr><td>Dados</td><td>ver o que há e em que estado está</td></tr><tr><td>Preparação</td><td>preencher ou remover ausentes, tratar outliers e inconsistências, normalizar, discretizar</td></tr><tr><td>Modelagem</td><td>construir a solução e já escolher as métricas</td></tr><tr><td>Avaliação</td><td>conferir se o resultado atende</td></tr><tr><td>Implantação</td><td>colocar em produção</td></tr></table></div>
+<p>A falha pode estar em entender mal o negócio ou os dados, ou em preparar ou modelar mal.</p>`,
       },
       { tipo: 'lab', lab: 'crispdm' },
       { tipo: 'questao', id: 'q35' },
@@ -172,7 +188,8 @@ export const AULAS_ANALISE: Aula[] = [
         tipo: 'texto',
         titulo: 'Outlier na vida do auditor',
         html: `<p>Notas fiscais de um prestador costumam ficar em torno de R$ 1.000 a R$ 7.000 e um mês aparece muito fora. É outlier? Pode ser. É erro? Não necessariamente: um escritório de advocacia pode passar meses faturando pouco e receber uma causa de R$ 1 milhão.</p>
-<div class="caixa analogia"><b>As perguntas certas</b><br>Foi medição errada? Por que surgiu? Se está correto, o que explica o valor? Muitas vezes o outlier é <b>o próprio alvo</b> do trabalho: ausências (muito baixo) ou excessos (muito alto).</div>`,
+<div class="caixa analogia"><b>As perguntas certas</b><br>Foi medição errada? Por que surgiu? Se está correto, o que explica o valor? Muitas vezes o outlier é <b>o próprio alvo</b> do trabalho: ausências (muito baixo) ou excessos (muito alto).</div>
+<p>Numa nuvem de pontos com uma reta de regressão, os candidatos são os pontos muito longe da reta. Um detector numa malha fiscal só <b>aponta candidatos</b>: uma nota muito fora do padrão do contribuinte pede análise, não é prova de erro.</p>`,
       },
       { tipo: 'questao', id: 'q38' },
       {

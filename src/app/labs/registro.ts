@@ -6,7 +6,7 @@ import { LabIntegridade } from './integridade';
 import { LabKmeans } from './kmeans';
 import { LabDiscretizacao, LabEscala, LabRegressao } from './metricas';
 import { LabNormalizacao } from './normalizacao';
-import { LabAtencao, LabDifusao, LabNeuronio } from './redes';
+import { LabAtencao, LabAtivacao, LabDifusao, LabNeuronio } from './redes';
 import { LabSqlGrupos, LabTransacao } from './sql';
 import { LabFloresta } from './supervisionado';
 import { LabChaining, LabCheck, LabConvolucao, LabCrossJoin, LabMedalhao, LabSazonal } from './novos';
@@ -47,6 +47,7 @@ export const LABS: Lab[] = [
   { id: 'regressao', aula: 'ml', icone: '📉', titulo: 'A reta e seus erros', faca: 'Ajuste a reta e crie um ponto fora da curva.', observe: 'MSE e RMSE reagem muito mais ao erro grande que o MAE.', comp: LabRegressao },
   { id: 'sazonal', aula: 'ml', icone: '🌤️', titulo: 'Uma reta contra a sazonalidade', faca: 'Compare a reta com o modelo que tem ciclo.', observe: 'O tamanho das barras de erro.', comp: LabSazonal },
   { id: 'neuronio', aula: 'redes', icone: '🧮', titulo: 'Monte um neurônio', faca: 'Mexa em entradas, pesos e viés.', observe: 'Quando o neurônio liga e quando fica desligado.', comp: LabNeuronio },
+  { id: 'ativacao', aula: 'redes', icone: '📈', titulo: 'Ligar ou desligar o neurônio', faca: 'Troque a função e arraste a entrada.', observe: 'Até onde vai a saída de cada uma.', comp: LabAtivacao },
   { id: 'convolucao', aula: 'redes', icone: '🔲', titulo: 'Convolução e pooling na mão', faca: 'Avance a janela e depois faça o pooling.', observe: 'A conta de cada posição e como a imagem encolhe.', comp: LabConvolucao },
   { id: 'difusao', aula: 'redes', icone: '🌫️', titulo: 'Difusão: tirar o ruído', faca: 'Adicione ruído e depois gere.', observe: 'Gerar é o caminho inverso do treino.', comp: LabDifusao },
 ];

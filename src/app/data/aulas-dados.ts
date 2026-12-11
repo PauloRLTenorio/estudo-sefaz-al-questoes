@@ -33,7 +33,8 @@ export const AULAS_DADOS: Aula[] = [
         html: `<ul class="fluxo"><li><b>Conceitual</b><br>Alto nível, perto do usuário.</li><li><b>Lógico</b><br>Mapeia para um paradigma.</li><li><b>Físico</b><br>Implementa num SGBD.</li></ul>
 <div class="rola"><table><tr><th>Modelo</th><th>Preocupa-se com o paradigma?</th><th>Com o SGBD?</th></tr>
 <tr><td>Conceitual</td><td>não</td><td>não</td></tr><tr><td>Lógico</td><td><b>sim</b></td><td>não</td></tr><tr><td>Físico</td><td><b>sim</b></td><td><b>sim</b> (dados, índices, estruturas)</td></tr></table></div>
-<p><b>Paradigmas</b>: relacional, dimensional/multidimensional e NoSQL (colunar, chave-valor, grafos, documentos).</p>`,
+<p><b>Paradigmas</b>: relacional, dimensional/multidimensional e NoSQL (colunar, chave-valor, grafos, documentos).</p>
+<div class="caixa reforco"><b>Atenção ao edital</b><br>Ele fala em modelo relacional e dimensional, mas não em NoSQL. Mesmo assim, NoSQL tem aparecido em provas.</div>`,
       },
       { tipo: 'questao', id: 'q02' },
       {
@@ -94,7 +95,7 @@ export const AULAS_DADOS: Aula[] = [
         tipo: 'texto',
         titulo: 'Onde você está',
         html: `<p>Há dois mundos de banco de dados. Este bloco é sobre o primeiro, e o edital cobra o <b>modelo relacional</b> (além do dimensional).</p>
-<div class="grade"><div><b>Transacional (OLTP)</b>As operações do dia a dia: emissão de nota, pagamento, fiscalização. Em geral relacional e cuidado por equipe especializada, pela delicadeza dos dados.</div><div><b>Analítico</b>Análise para decidir. É onde o auditor mais trabalha (blocos 5 e 6).</div></div>
+<div class="grade"><div><b>Transacional (OLTP)</b>As operações do dia a dia: emissão de nota, pagamento, fiscalização. Em geral relacional e cuidado por equipe especializada, pela delicadeza dos dados. É comum uma empresa de tecnologia cuidar deles (na Receita Federal, o Serpro).</div><div><b>Analítico</b>Análise para decidir. É onde o auditor mais trabalha (blocos 5 e 6).</div></div>
 <div class="caixa reforco"><b>Aposta para a discursiva</b><br>Pode cair uma questão sobre este bloco de dados: parte analítica (mineração e machine learning) ou transacional.</div>`,
       },
       { tipo: 'questao', id: 'q05' },
@@ -103,7 +104,7 @@ export const AULAS_DADOS: Aula[] = [
         titulo: 'Linhas, colunas e os nomes',
         html: `<div class="rola"><table><tr><th>Modelo relacional</th><th>SQL</th><th>É</th></tr><tr><td>relação</td><td>tabela</td><td>o conjunto</td></tr><tr><td>tupla</td><td>linha (registro)</td><td>uma entidade: a Maria</td></tr><tr><td>atributo</td><td>coluna</td><td>uma característica: CPF</td></tr></table></div>
 <p>Um id criado só para identificar, sem significado no mundo real, é a <b>chave primária artificial</b> (ou substituta).</p>
-<div class="caixa cuidado"><b>Ordem de linhas e colunas</b><br>A ordem das <b>linhas é irrelevante</b>: sem índice ou ORDER BY, a mesma consulta pode voltar em ordens diferentes. A das <b>colunas</b> é irrelevante no modelo lógico puro, mas existe na implementação física, e há item que a tratou como relevante. Leia com atenção de que nível o item fala.</div>`,
+<div class="caixa cuidado"><b>Ordem de linhas e colunas</b><br>A ordem das <b>linhas é irrelevante</b>: sem índice ou ORDER BY, a mesma consulta pode voltar em ordens diferentes. A das <b>colunas</b> é irrelevante no modelo lógico puro, mas existe na implementação física, e há item que a tratou como relevante. Leia com atenção de que nível o item fala. No disco, os valores de uma linha ficam gravados na ordem das colunas, quase como um arquivo CSV.</div>`,
       },
       { tipo: 'questao', id: 'q08' },
       {
@@ -177,7 +178,7 @@ export const AULAS_DADOS: Aula[] = [
         titulo: 'Para que normalizar',
         html: `<p>Quebrar a informação em partes menores facilita a <b>manutenção</b>. Se o nome do estado está repetido em cada linha de cidade, mudar o nome exige alterar todas. Em outra tabela, altera-se <b>uma</b>.</p>
 <p>E evita <b>anomalias</b>:</p>
-<div class="grade"><div><b>Inserção</b>Para guardar um dado, é obrigado a informar outros.</div><div><b>Remoção</b>Apagar o telefone acaba apagando o cadastro.</div><div><b>Atualização</b>A mesma mudança precisa ser repetida em vários lugares.</div></div>`,
+<div class="grade"><div><b>Inserção</b>Para guardar um dado, é obrigado a informar outros: você só tem nome e CPF, mas a tabela exige telefone.</div><div><b>Remoção</b>Apagar o telefone acaba apagando o cadastro.</div><div><b>Atualização</b>A mesma mudança precisa ser repetida em vários lugares.</div></div>`,
       },
       {
         tipo: 'texto',
@@ -190,7 +191,8 @@ export const AULAS_DADOS: Aula[] = [
 <tr><td><b>4FN</b></td><td>Sem dependências <b>multivaloradas</b>.</td></tr>
 <tr><td><b>5FN</b></td><td>Sem dependências de <b>junção</b> que gerem perda de informação.</td></tr></table></div>
 <p>Codd concebeu a 1FN, a 2FN e a 3FN; com Boyce, a FNBC. Depois vieram a 4FN, a 5FN e a 6FN (de Date, a decomposição máxima: a chave e mais um atributo; nunca cobrada).</p>
-<div class="caixa cuidado"><b>O que mais cai</b><br>Sistemas transacionais costumam parar na 3FN, então as três primeiras dominam. Mas a banca já cobrou 4FN e 5FN em provas específicas de TI: releia as palavras-chave.</div>`,
+<div class="caixa cuidado"><b>O que mais cai</b><br>Sistemas transacionais costumam parar na 3FN, então as três primeiras dominam. Mas a banca já cobrou 4FN e 5FN em provas específicas de TI: releia as palavras-chave.</div>
+<div class="caixa reforco"><b>Como cada banca cobra</b><br>Resolver o problema (separar em tabelas) é mais a cara da FCC. A Cebraspe costuma ficar nos conceitos.</div>`,
       },
       { tipo: 'questao', id: 'q10' },
       {
@@ -245,7 +247,8 @@ export const AULAS_DADOS: Aula[] = [
         tipo: 'texto',
         titulo: 'O que é e como cai',
         html: `<p><b>SQL</b> (linguagem de consulta estruturada) opera bancos relacionais: você escreve o comando, o SGBD interpreta, monta um plano de execução e executa.</p>
-<p>O edital cita SQL (e planilhas) expressamente. A Cebraspe cobra SQL com menos profundidade que a FGV e a FCC, e os itens recentes não foram difíceis.</p>`,
+<p>O edital cita SQL (e planilhas) expressamente. A Cebraspe cobra SQL com menos profundidade que a FGV e a FCC, e os itens recentes não foram difíceis.</p>
+<p>Sobre <b>planilhas</b>: o edital não diz qual, e o conceito é básico e amplo. O mais provável é que puxem para o Excel.</p>`,
       },
       {
         tipo: 'texto',
