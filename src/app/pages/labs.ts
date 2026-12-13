@@ -26,7 +26,7 @@ import { LabCartao } from '../shared/lab';
           @for (l of labs; track l.id) {
             <a class="cartao item" [routerLink]="['/labs', l.id]">
               <span class="ico" aria-hidden="true">{{ l.icone }}</span>
-              <span><b>{{ l.titulo }}</b><small>{{ aulaDe(l.aula) }}</small></span>
+              <span><b>{{ l.titulo }}</b><small>{{ l.nova ? '✨ Nova · ' : '' }}{{ aulaDe(l.aula) }}</small></span>
             </a>
           }
         </div>

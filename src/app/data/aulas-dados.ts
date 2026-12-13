@@ -36,6 +36,7 @@ export const AULAS_DADOS: Aula[] = [
 <p><b>Paradigmas</b>: relacional, dimensional/multidimensional e NoSQL (colunar, chave-valor, grafos, documentos).</p>
 <div class="caixa reforco"><b>Atenção ao edital</b><br>Ele fala em modelo relacional e dimensional, mas não em NoSQL. Mesmo assim, NoSQL tem aparecido em provas.</div>`,
       },
+      { tipo: 'lab', lab: 'niveis' },
       { tipo: 'questao', id: 'q02' },
       {
         tipo: 'texto',
@@ -60,6 +61,7 @@ export const AULAS_DADOS: Aula[] = [
 <div class="grade"><div><b>Multivalorado</b>Vários valores do <b>mesmo nível</b>. Três telefones: tirando um, os outros continuam completos.</div><div><b>Composto</b>Partes de <b>níveis diferentes</b>. Endereço: logradouro, número, bairro, CEP, cidade, estado.</div></div>
 <p>Por que importa: é a <b>1FN</b> que trata os dois, e de jeitos diferentes. Multivalorado vira várias linhas (de preferência em outra tabela, ligada por chave estrangeira). Composto pode simplesmente virar várias colunas.</p>`,
       },
+      { tipo: 'lab', lab: 'atributos' },
       {
         tipo: 'teste',
         itens: [
@@ -132,6 +134,7 @@ export const AULAS_DADOS: Aula[] = [
         html: `<p>Cliente 17 com os pedidos 501 e 502: certo. Pedido 503 para o cliente 29, que não existe: <b>viola</b> a integridade referencial (seria um registro órfão).</p>
 <p>E se for preciso apagar o cliente (um pedido de eliminação pela LGPD, por exemplo)? O banco precisa saber o que fazer com os pedidos. A <b>exclusão em cascata</b> apaga junto o que depende dele; há também a opção de bloquear ou de anular a referência.</p>`,
       },
+      { tipo: 'lab', lab: 'exclusao' },
       { tipo: 'questao', id: 'q09' },
       {
         tipo: 'texto',

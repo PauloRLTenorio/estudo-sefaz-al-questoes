@@ -9,6 +9,7 @@ import { LAB } from '../labs/registro';
     @if (lab(); as l) {
       <section class="cartao lab" [attr.aria-label]="l.titulo">
         <span class="chip">🧪 Simulação</span>
+        @if (l.nova) { <span class="chip quente">✨ Nova</span> }
         <h2>{{ l.titulo }}</h2>
         <p class="guia"><b>Faça:</b> {{ l.faca }}<br /><b>Observe:</b> {{ l.observe }}</p>
         <ng-container *ngComponentOutlet="l.comp" />

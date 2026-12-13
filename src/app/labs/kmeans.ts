@@ -33,6 +33,18 @@ function espalhados(semente: number): P[] {
 
 const d2 = (a: P, b: P) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
 
+/** corta o polígono, ficando só com o lado mais perto de `a` do que de `b` */
+function cortar(poli: P[], a: P, b: P): P[] {
+  const f = (p: P) => d2(p, a) - d2(p, b);
+  return poli.flatMap((p, i) => {
+    const q = poli[(i + 1) % poli.length];
+    const [fp, fq] = [f(p), f(q)];
+    const saida = fp <= 0 ? [p] : [];
+    if (fp <= 0 !== fq <= 0) saida.push({ x: p.x + ((q.x - p.x) * fp) / (fp - fq), y: p.y + ((q.y - p.y) * fp) / (fp - fq) });
+    return saida;
+  });
+}
+
 type Fase = 'intuicao' | 'inicio' | 'atribuiu' | 'moveu' | 'fim';
 
 @Component({
@@ -53,8 +65,12 @@ type Fase = 'intuicao' | 'inicio' | 'atribuiu' | 'moveu' | 'fim';
       <button class="p" [attr.aria-pressed]="linhas()" (click)="linhas.set(!linhas())">Ver distâncias</button>
     </div>
 
+    <p class="dica"><b>☝️ Arraste um centro (○+)</b> e veja as regiões mudarem e os pontos trocarem de grupo.</p>
     <div class="palco">
-      <svg viewBox="0 0 360 280" role="img" aria-label="Pontos e centroides do k-means" (pointerdown)="novoPonto($event)">
+      <svg viewBox="0 0 360 280" role="img" aria-label="Pontos e centroides do k-means" [class.arrastando]="pegando !== null" (pointerdown)="novoPonto($event)">
+        @for (r of regioes(); track $index; let n = $index) {
+          <polygon [attr.points]="r" [style.fill]="cores[n]" [style.stroke]="cores[n]" fill-opacity="0.13" stroke-opacity="0.45" />
+        }
         @if (linhas()) {
           @for (p of pontos(); track $index) {
             @if (grupo()[$index] !== undefined) {
@@ -88,9 +104,9 @@ type Fase = 'intuicao' | 'inicio' | 'atribuiu' | 'moveu' | 'fim';
       <button class="prim" (click)="passo()" [disabled]="fase() === 'fim'">Próximo passo →</button>
       <button (click)="tocar()" [disabled]="fase() === 'fim'">{{ tocando() ? '⏸ Pausar' : '▶ Rodar sozinho' }}</button>
       <button (click)="trocarCentros()">🎲 Trocar centros iniciais</button>
-      <button class="liso" (click)="reiniciar()">↺ Recomeçar</button>
+      <button class="liso" (click)="reiniciar()">↺ Passo a passo do zero</button>
     </div>
-    <p class="mini suave centro-txt">Arraste um centro (○+) ou toque no fundo para criar um ponto.</p>
+    <p class="mini suave centro-txt">No computador, um clique no fundo cria um ponto novo.</p>
   `,
   styles: `
     .trilha { list-style: none; padding: 0; margin: 0 0 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
@@ -102,6 +118,8 @@ type Fase = 'intuicao' | 'inicio' | 'atribuiu' | 'moveu' | 'fim';
     svg { cursor: crosshair; }
     .centro { cursor: grab; }
     circle { transition: cx 0.5s, cy 0.5s; }
+    .arrastando circle { transition: none; }
+    .dica { margin: 4px 0 8px; }
     .centro-txt { text-align: center; margin: 4px 0 0; }
   `,
 })
@@ -123,7 +141,7 @@ export class LabKmeans {
 
   private semente = 1;
   private tempo?: ReturnType<typeof setInterval>;
-  private pegando: number | null = null;
+  pegando: number | null = null;
 
   readonly etapa = computed(() => ({ intuicao: 0, inicio: 1, atribuiu: 2, moveu: 2, fim: 3 })[this.fase()]);
 
@@ -149,8 +167,26 @@ export class LabKmeans {
     }
   });
 
+  readonly regioes = computed(() => {
+    const c = this.centros();
+    return c.map((a, i) =>
+      c
+        .reduce((poli, b, j) => (i === j ? poli : cortar(poli, a, b)), [{ x: 0, y: 0 }, { x: 360, y: 0 }, { x: 360, y: 280 }, { x: 0, y: 280 }] as P[])
+        .map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`)
+        .join(' '),
+    );
+  });
+
   constructor() {
     inject(DestroyRef).onDestroy(() => this.parar());
+    this.mostrar();
+  }
+
+  /** começa já com grupos pintados, para dar para arrastar de cara */
+  private mostrar() {
+    this.parar();
+    this.iniciar();
+    this.passo();
   }
 
   private parar() {
@@ -185,13 +221,13 @@ export class LabKmeans {
 
   mudarK(n: number) {
     this.k.set(n);
-    this.reiniciar();
+    this.mostrar();
   }
 
   trocarDados() {
     this.solto.update((v) => !v);
     this.pontos.set(this.solto() ? espalhados(5) : nuvens(11));
-    this.reiniciar();
+    this.mostrar();
   }
 
   trocarCentros() {
@@ -256,8 +292,8 @@ export class LabKmeans {
     const p = noSvg(ev);
     const novo = { x: Math.max(12, Math.min(348, p.x)), y: Math.max(12, Math.min(268, p.y)) };
     this.centros.update((c) => c.map((q, i) => (i === n ? novo : q)));
-    if (this.grupo().length) this.mudaram.set(this.atribuir());
-    this.fase.set(this.grupo().length ? 'atribuiu' : 'inicio');
+    this.mudaram.set(this.atribuir());
+    this.fase.set('atribuiu');
   }
 
   soltar() {

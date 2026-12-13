@@ -75,6 +75,7 @@ export const AULAS_ANALISE: Aula[] = [
         html: `<div class="grade"><div><b>Escalabilidade vertical</b>Aumentar a máquina: mais disco, mais memória.</div><div><b>Escalabilidade horizontal</b>Somar máquinas (nós) em rede, processando em paralelo.</div></div>
 <p>Big Data pede <b>sistemas distribuídos</b> e escala <b>horizontal</b>. Por isso anda tanto com bancos NoSQL.</p>`,
       },
+      { tipo: 'lab', lab: 'escalar' },
       { tipo: 'questao', id: 'q27' },
       {
         tipo: 'texto',
@@ -191,6 +192,7 @@ export const AULAS_ANALISE: Aula[] = [
 <div class="caixa analogia"><b>As perguntas certas</b><br>Foi medição errada? Por que surgiu? Se está correto, o que explica o valor? Muitas vezes o outlier é <b>o próprio alvo</b> do trabalho: ausências (muito baixo) ou excessos (muito alto).</div>
 <p>Numa nuvem de pontos com uma reta de regressão, os candidatos são os pontos muito longe da reta. Um detector numa malha fiscal só <b>aponta candidatos</b>: uma nota muito fora do padrão do contribuinte pede análise, não é prova de erro.</p>`,
       },
+      { tipo: 'lab', lab: 'anomalia' },
       { tipo: 'questao', id: 'q38' },
       {
         tipo: 'teste',

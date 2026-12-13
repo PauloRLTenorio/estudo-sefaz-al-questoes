@@ -26,6 +26,7 @@ export const AULAS_IA: Aula[] = [
         html: `<div class="grade"><div><b>Prompt</b>As instruções que você envia.</div><div><b>Token</b>A menor unidade que o modelo processa: uma palavra, parte dela ou mais de uma.</div><div><b>Janela de contexto</b>Entrada mais o que já foi gerado, que o modelo “enxerga”.</div></div>
 <p>O modelo não sabe o que é um cachorro: trabalha com <b>números</b>. Tudo é convertido antes.</p>`,
       },
+      { tipo: 'lab', lab: 'contexto' },
       {
         tipo: 'texto',
         titulo: 'Predição autorregressiva',
@@ -143,6 +144,7 @@ export const AULAS_IA: Aula[] = [
         html: `<p><b>Prompt</b> é a instrução; <b>engenharia de prompt</b> é o modo de escrevê-la para obter melhor resultado. Vale conhecer os nomes:</p>
 <div class="grade"><div><b>Zero-shot</b>Só a instrução, sem exemplos.</div><div><b>Few-shot</b>Instrução com alguns exemplos.</div><div><b>Prompt chaining</b>A tarefa dividida em prompts em sequência, um usando a resposta do outro.</div></div>`,
       },
+      { tipo: 'lab', lab: 'shot' },
       { tipo: 'questao', id: 'q49' },
       { tipo: 'lab', lab: 'chaining' },
       { tipo: 'questao', id: 'q50' },
@@ -160,6 +162,7 @@ export const AULAS_IA: Aula[] = [
         html: `<p><b>Embedding</b> transforma o texto em um vetor de números que representa o <b>significado</b>. Cada característica analisada é uma <b>dimensão</b> (centenas delas, por exemplo 250 num assistente de estudo; nós só visualizamos três).</p>
 <p>Esse “lugar” onde os significados se organizam é o <b>espaço latente</b>. O que está <b>perto é parecido em sentido</b>, mesmo com palavras diferentes.</p>`,
       },
+      { tipo: 'lab', lab: 'embeddings' },
       {
         tipo: 'texto',
         titulo: 'O caminho completo',
@@ -230,6 +233,7 @@ export const AULAS_IA: Aula[] = [
 <p>É <b>determinística</b> depois de treinada: a mesma entrada cai sempre na mesma classe. O ponto fraco é o <b>overfitting</b> (sobreajuste), e ela é sensível a pequenas mudanças nos dados. O sobreajuste vem de ela tender a criar uma folha para quase cada exemplo do treino.</p>
 <p>Cuidado: nem todo modelo de aprendizado é estocástico. O menos determinístico costuma ser transformar o mundo real em número (uma foto virar 0,67), não a árvore em si.</p>`,
       },
+      { tipo: 'lab', lab: 'arvore' },
       {
         tipo: 'texto',
         titulo: 'Floresta aleatória: bagging x boosting',
@@ -260,6 +264,7 @@ export const AULAS_IA: Aula[] = [
 <div class="grade"><div><b>PCA</b> (componentes principais)<br><b>Não supervisionado</b>, o mais comum: acha as direções de maior variabilidade (pela matriz de covariância).</div><div><b>LDA</b> (discriminante linear)<br><b>Supervisionado</b>: busca as direções que melhor separam as classes.</div></div>
 <div class="rola"><table><tr><th>Método</th><th>Costuma falhar quando…</th></tr><tr><td>PCA</td><td>a direção de maior variação não é a que separa as classes</td></tr><tr><td>LDA</td><td>a fronteira entre as classes é muito curva (não linear) ou há pouquíssimos rótulos</td></tr></table></div>`,
       },
+      { tipo: 'lab', lab: 'pcalda' },
       { tipo: 'questao', id: 'q59' },
       {
         tipo: 'texto',
@@ -327,6 +332,7 @@ export const AULAS_IA: Aula[] = [
         html: `<ul class="fluxo"><li><b>Entrada</b><br>converte os dados em números (escalares, matrizes, tensores)</li><li><b>Ocultas</b><br>processam; cada uma extrai algo mais abstrato</li><li><b>Saída</b><br>faz a tarefa: classificar, prever um número…</li></ul>
 <p>Exemplo: para avaliar um imóvel entram área, quartos, banheiros, vagas, idade e elevador, tudo como número.</p>`,
       },
+      { tipo: 'lab', lab: 'imovel' },
       { tipo: 'lab', lab: 'neuronio' },
       { tipo: 'questao', id: 'q63' },
       {
@@ -356,6 +362,7 @@ export const AULAS_IA: Aula[] = [
         html: `<div class="grade"><div><b>Gerador</b>Cria dados falsos tentando parecer reais.</div><div><b>Discriminador</b>Recebe falsos e verdadeiros e tenta separar.</div></div>
 <p>Cada um tem sua <b>função de perda</b>. À medida que competem, os dois melhoram. A mesma ideia ajuda a <b>detectar imagens geradas</b> por IA.</p>`,
       },
+      { tipo: 'lab', lab: 'gan' },
       { tipo: 'questao', id: 'q66' },
       {
         tipo: 'texto',
@@ -364,6 +371,8 @@ export const AULAS_IA: Aula[] = [
 <div class="grade"><div><b>Convolução</b>Um filtro (<i>kernel</i>) desliza pela imagem, multiplica e soma, e extrai características. O <b>stride</b> é o passo.</div><div><b>Pooling</b>Reduz o tamanho. No max pooling fica o maior valor de cada janela.</div></div>
 <p>Passo menor extrai mais informação; passo maior pode perder. A rede repete os pares <b>convolução → pooling</b> e a cada volta extrai traços mais refinados. Ao final, o resultado é <b>achatado</b> numa lista de números (<i>flatten</i>) e camadas totalmente conectadas fazem a classificação.</p>`,
       },
+      { tipo: 'lab', lab: 'cnn-etapas' },
+      { tipo: 'lab', lab: 'janela' },
       { tipo: 'lab', lab: 'convolucao' },
       { tipo: 'questao', id: 'q67' },
       { tipo: 'questao', id: 'q68' },

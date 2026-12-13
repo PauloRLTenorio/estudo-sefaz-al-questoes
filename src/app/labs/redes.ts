@@ -1,5 +1,6 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { num, pct, sorteador } from '../core/util';
+import { Passos } from '../shared/passos';
 
 type Ativ = 'degrau' | 'sinal' | 'sigmoide' | 'tanh' | 'relu' | 'softplus';
 function ativar(f: Ativ, x: number, limiar = 0.6) {
@@ -218,90 +219,69 @@ export class LabSaida {
 }
 
 /* ---------- difusão ---------- */
-const DESENHO = [
-  '............',
-  '.....##.....',
-  '....####....',
-  '...######...',
-  '..########..',
-  '.##########.',
-  '..#oooooo#..',
-  '..#o==oo=#..',
-  '..#o==oo=#..',
-  '..#o==ooo#..',
-  '..#o==ooo#..',
-  '............',
-];
-const COR: Record<string, [number, number, number]> = {
-  '.': [190, 222, 245],
-  '#': [196, 68, 52],
-  o: [243, 214, 150],
-  '=': [110, 76, 150],
-};
-const PIXELS = DESENHO.flatMap((l, y) => [...l.padEnd(12, '.').slice(0, 12)].map((c, x) => ({ x, y, cor: COR[c] })));
+/** praia desenhada ponto a ponto; `v` = variação criada na geração */
+function praia(v: boolean): number[][] {
+  const tronco = v ? 25 : 6;
+  const sol = v ? [8, 6] : [23, 5];
+  const px: number[][] = [];
+  for (let y = 0; y < 24; y++) {
+    for (let x = 0; x < 32; x++) {
+      let c = y < 13 ? (v ? [120 + y * 10, 90 + y * 6, 190 - y * 4] : [250, 140 + y * 7, 90 + y * 9]) : y < 18 ? [30, 110 + (y % 2) * 25, 165] : [232, 200, 140];
+      if ((x - sol[0]) ** 2 + (y - sol[1]) ** 2 < 8) c = [255, 232, 90];
+      if (x >= tronco && x <= tronco + 1 && y > 7 && y < 21) c = [110, 72, 40];
+      const dx = x - tronco - 0.5;
+      const dy = y - 7;
+      if (Math.abs(dx) <= 6 && (Math.abs(dy - Math.abs(dx) * 0.45 + 1) < 1.1 || (Math.abs(dx) < 3 && Math.abs(dy) < 1.5))) c = [30, 130, 70];
+      px.push(c);
+    }
+  }
+  return px;
+}
+const ORIGINAL = praia(false);
+const NOVA = praia(true);
 const RUIDO = (() => {
   const r = sorteador(99);
-  return PIXELS.map(() => [r() * 255, r() * 255, r() * 255]);
+  return ORIGINAL.map(() => [r() * 255, r() * 255, r() * 255]);
 })();
 
 @Component({
   selector: 'lab-difusao',
+  imports: [Passos],
   template: `
-    <label class="faixa">Quantidade de ruído <output>{{ ruido() }}%</output>
-      <input type="range" min="0" max="100" [value]="ruido()" (input)="ajustar(+$any($event.target).value)" />
-    </label>
-    <div class="palco" style="max-width:280px;margin:0 auto">
-      <svg viewBox="0 0 120 120" role="img" aria-label="Imagem com ruído" shape-rendering="crispEdges">
-        @for (p of pixels(); track $index) {
-          <rect [attr.x]="p.x * 10" [attr.y]="p.y * 10" width="10.2" height="10.2" [attr.fill]="p.fill" />
+    <div class="controles">
+      <button [attr.aria-pressed]="!volta()" (click)="modo(false)">→ Forward: sujar (treino)</button>
+      <button [attr.aria-pressed]="volta()" (click)="modo(true)">← Reverse: limpar (gerar)</button>
+    </div>
+    <div class="palco" style="max-width:420px;margin:0 auto">
+      <svg viewBox="0 0 320 240" role="img" aria-label="Imagem com ruído" shape-rendering="crispEdges">
+        @for (f of pixels(); track $index) {
+          <rect [attr.x]="($index % 32) * 10" [attr.y]="linha($index) * 10" width="10.3" height="10.3" [attr.fill]="f" />
         }
       </svg>
     </div>
-    <div class="controles linha meio">
-      <button class="p" (click)="animar(100)">Treino: adicionar ruído</button>
-      <button class="p prim" (click)="gerar()">Gerar: partir do ruído e limpar</button>
-    </div>
-    <div class="msg" role="status"><p>{{ fala() }}</p></div>
+    <app-passos [(i)]="passo" [total]="6" [ritmo]="800" />
+    <div class="msg" [class.ok]="volta() && passo() === 5" role="status"><p>{{ fala() }}</p></div>
   `,
 })
 export class LabDifusao {
-  readonly ruido = signal(0);
-  private tempo?: ReturnType<typeof setInterval>;
+  readonly volta = signal(false);
+  readonly passo = signal(0);
   readonly pixels = computed(() => {
-    const t = this.ruido() / 100;
-    return PIXELS.map((p, i) => ({
-      x: p.x,
-      y: p.y,
-      fill: `rgb(${p.cor.map((c, k) => Math.round(c * (1 - t) + RUIDO[i][k] * t)).join(',')})`,
-    }));
+    const t = this.volta() ? 1 - this.passo() / 5 : this.passo() / 5;
+    const base = this.volta() ? NOVA : ORIGINAL;
+    return base.map((cor, i) => `rgb(${cor.map((c, k) => Math.round(c * (1 - t) + RUIDO[i][k] * t)).join(',')})`);
   });
-  readonly fala = computed(() =>
-    this.ruido() === 0
-      ? 'Imagem limpa. No treinamento, o modelo vê imagens recebendo ruído aos poucos.'
-      : this.ruido() === 100
-        ? 'Só ruído. É daqui que a geração começa.'
-        : 'O modelo aprendeu, passo a passo, a estimar e retirar o ruído.',
-  );
-
-  constructor() {
-    inject(DestroyRef).onDestroy(() => clearInterval(this.tempo));
+  readonly fala = computed(() => {
+    const p = this.passo();
+    if (!this.volta()) return ['Treino: começa com uma imagem real.', 'Entra um pouco de ruído.', 'Os detalhes somem.', 'Só restam manchas.', 'Quase irreconhecível.', 'Ruído puro. O modelo viu cada passo e aprende a desfazê-lo.'][p];
+    return ['Geração: parte de ruído aleatório, sem imagem nenhuma.', 'O modelo estima o ruído e tira um pouco.', 'Surgem as primeiras formas.', 'Céu, mar e areia se separam.', 'Aparecem os detalhes.', 'Imagem NOVA: parecida com as do treino, mas não é cópia daquela.'][p];
+  });
+  modo(v: boolean) {
+    this.volta.set(v);
+    this.passo.set(0);
   }
-  ajustar(v: number) {
-    clearInterval(this.tempo);
-    this.ruido.set(v);
-  }
-  animar(alvo: number) {
-    clearInterval(this.tempo);
-    this.tempo = setInterval(() => {
-      const r = this.ruido();
-      const n = alvo > r ? Math.min(alvo, r + 5) : Math.max(alvo, r - 5);
-      this.ruido.set(n);
-      if (n === alvo) clearInterval(this.tempo);
-    }, 90);
-  }
-  gerar() {
-    this.ruido.set(100);
-    this.animar(0);
+  linha(i: number) {
+    return Math.floor(i / 32);
   }
 }
 
